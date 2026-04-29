@@ -1,0 +1,157 @@
+<Window x:Class="Avtoservice.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="Доукомплектование автомобилей"
+        Height="760"
+        Width="1200"
+        WindowStartupLocation="CenterScreen">
+    <Grid Margin="12">
+        <TabControl x:Name="MainTabControl">
+            <TabItem Header="Клиенты">
+                <DockPanel Margin="8">
+                    <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,8">
+                        <Button Width="120" Margin="0,0,8,0" Click="AddClientButton_Click">Добавить</Button>
+                        <Button Width="120" Margin="0,0,8,0" Click="EditClientButton_Click">Изменить</Button>
+                        <Button Width="120" Click="DeleteClientButton_Click">Удалить</Button>
+                    </StackPanel>
+                    <DataGrid x:Name="ClientsDataGrid" AutoGenerateColumns="False" CanUserAddRows="False" IsReadOnly="True">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Код" Binding="{Binding ClientID}" Width="70" />
+                            <DataGridTextColumn Header="ФИО" Binding="{Binding FullName}" Width="*" />
+                            <DataGridTextColumn Header="Телефон" Binding="{Binding Phone}" Width="150" />
+                            <DataGridTextColumn Header="Email" Binding="{Binding Email}" Width="200" />
+                            <DataGridTextColumn Header="Адрес" Binding="{Binding Address}" Width="250" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </DockPanel>
+            </TabItem>
+
+            <TabItem Header="Автомобили">
+                <DockPanel Margin="8">
+                    <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,8">
+                        <Button Width="120" Margin="0,0,8,0" Click="AddCarButton_Click">Добавить</Button>
+                        <Button Width="120" Margin="0,0,8,0" Click="EditCarButton_Click">Изменить</Button>
+                        <Button Width="120" Click="DeleteCarButton_Click">Удалить</Button>
+                    </StackPanel>
+                    <DataGrid x:Name="CarsDataGrid" AutoGenerateColumns="False" CanUserAddRows="False" IsReadOnly="True">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Код" Binding="{Binding CarID}" Width="70" />
+                            <DataGridTextColumn Header="Марка" Binding="{Binding Brand}" Width="*" />
+                            <DataGridTextColumn Header="Модель" Binding="{Binding Model}" Width="*" />
+                            <DataGridTextColumn Header="Год" Binding="{Binding Year}" Width="100" />
+                            <DataGridTextColumn Header="Базовая цена" Binding="{Binding BasePrice, StringFormat=N2}" Width="150" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </DockPanel>
+            </TabItem>
+
+            <TabItem Header="Детали">
+                <DockPanel Margin="8">
+                    <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,8">
+                        <Button Width="120" Margin="0,0,8,0" Click="AddDetailButton_Click">Добавить</Button>
+                        <Button Width="120" Margin="0,0,8,0" Click="EditDetailButton_Click">Изменить</Button>
+                        <Button Width="120" Click="DeleteDetailButton_Click">Удалить</Button>
+                    </StackPanel>
+                    <DataGrid x:Name="DetailsDataGrid" AutoGenerateColumns="False" CanUserAddRows="False" IsReadOnly="True">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Код" Binding="{Binding DetailID}" Width="70" />
+                            <DataGridTextColumn Header="Название" Binding="{Binding DetailName}" Width="*" />
+                            <DataGridTextColumn Header="Цена" Binding="{Binding Price, StringFormat=N2}" Width="120" />
+                            <DataGridTextColumn Header="Описание" Binding="{Binding Description}" Width="320" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </DockPanel>
+            </TabItem>
+
+            <TabItem Header="Заказы">
+                <DockPanel Margin="8">
+                    <Border DockPanel.Dock="Top" Padding="10" Margin="0,0,0,8" BorderBrush="#D0D0D0" BorderThickness="1" CornerRadius="6">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="110" />
+                                <ColumnDefinition Width="220" />
+                                <ColumnDefinition Width="110" />
+                                <ColumnDefinition Width="220" />
+                                <ColumnDefinition Width="110" />
+                                <ColumnDefinition Width="160" />
+                                <ColumnDefinition Width="110" />
+                                <ColumnDefinition Width="160" />
+                            </Grid.ColumnDefinitions>
+
+                            <TextBlock Grid.Row="0" Grid.Column="0" VerticalAlignment="Center" Text="Клиент:" />
+                            <ComboBox x:Name="OrderClientFilterComboBox" Grid.Row="0" Grid.Column="1" Margin="8,0,16,8" DisplayMemberPath="FullName" />
+
+                            <TextBlock Grid.Row="0" Grid.Column="2" VerticalAlignment="Center" Text="Автомобиль:" />
+                            <ComboBox x:Name="OrderCarFilterComboBox" Grid.Row="0" Grid.Column="3" Margin="8,0,16,8" DisplayMemberPath="DisplayName" />
+
+                            <TextBlock Grid.Row="0" Grid.Column="4" VerticalAlignment="Center" Text="Дата с:" />
+                            <DatePicker x:Name="OrderDateFromPicker" Grid.Row="0" Grid.Column="5" Margin="8,0,16,8" />
+
+                            <TextBlock Grid.Row="0" Grid.Column="6" VerticalAlignment="Center" Text="Дата по:" />
+                            <DatePicker x:Name="OrderDateToPicker" Grid.Row="0" Grid.Column="7" Margin="8,0,0,8" />
+
+                            <StackPanel Grid.Row="1" Grid.ColumnSpan="8" Orientation="Horizontal">
+                                <Button Width="130" Margin="0,0,8,0" Click="ApplyOrderFilterButton_Click">Применить</Button>
+                                <Button Width="130" Margin="0,0,24,0" Click="ResetOrderFilterButton_Click">Сбросить</Button>
+                                <Button Width="120" Margin="0,0,8,0" Click="AddOrderButton_Click">Добавить</Button>
+                                <Button Width="120" Margin="0,0,8,0" Click="EditOrderButton_Click">Изменить</Button>
+                                <Button Width="120" Margin="0,0,8,0" Click="DeleteOrderButton_Click">Удалить</Button>
+                                <Button Width="120" Click="PrintOrderButton_Click">Печать</Button>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+
+                    <DataGrid x:Name="OrdersDataGrid" AutoGenerateColumns="False" CanUserAddRows="False" IsReadOnly="True">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="№ заказа" Binding="{Binding OrderID}" Width="90" />
+                            <DataGridTextColumn Header="Дата" Binding="{Binding OrderDate, StringFormat=d}" Width="120" />
+                            <DataGridTextColumn Header="Клиент" Binding="{Binding ClientName}" Width="*" />
+                            <DataGridTextColumn Header="Автомобиль" Binding="{Binding CarName}" Width="*" />
+                            <DataGridTextColumn Header="Сумма" Binding="{Binding TotalSum, StringFormat=N2}" Width="140" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </DockPanel>
+            </TabItem>
+
+            <TabItem Header="Отчёты">
+                <Grid Margin="8">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                        <TextBlock VerticalAlignment="Center" Text="Период с:" />
+                        <DatePicker x:Name="ReportDateFromPicker" Margin="8,0,16,0" />
+                        <TextBlock VerticalAlignment="Center" Text="по:" />
+                        <DatePicker x:Name="ReportDateToPicker" Margin="8,0,16,0" />
+                        <Button Width="180" Click="BuildReportButton_Click">Сформировать отчёт</Button>
+                    </StackPanel>
+
+                    <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,12">
+                        <TextBlock x:Name="ReportOrderCountTextBlock" Margin="0,0,24,0" FontWeight="SemiBold" />
+                        <TextBlock x:Name="ReportTotalTextBlock" FontWeight="Bold" />
+                    </StackPanel>
+
+                    <DataGrid x:Name="ReportOrdersDataGrid" Grid.Row="2" AutoGenerateColumns="False" CanUserAddRows="False" IsReadOnly="True">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="№ заказа" Binding="{Binding OrderID}" Width="90" />
+                            <DataGridTextColumn Header="Дата" Binding="{Binding OrderDate, StringFormat=d}" Width="120" />
+                            <DataGridTextColumn Header="Клиент" Binding="{Binding ClientName}" Width="*" />
+                            <DataGridTextColumn Header="Автомобиль" Binding="{Binding CarName}" Width="*" />
+                            <DataGridTextColumn Header="Сумма" Binding="{Binding TotalSum, StringFormat=N2}" Width="140" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+        </TabControl>
+    </Grid>
+</Window>
